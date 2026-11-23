@@ -12,6 +12,8 @@ FROM node:22.23.5-bookworm-slim@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac
 WORKDIR /app
 COPY package.json yarn.lock ./
 RUN --mount=type=cache,target=/usr/local/share/.cache/yarn,sharing=locked yarn install --frozen-lockfile --production
+# npm ships with the image but nothing runs it at runtime; its bundled deps carry CVEs no Node 22 image fixes
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY locales locales
 COPY --from=build /app/dist dist
 ENV NODE_ENV=production
