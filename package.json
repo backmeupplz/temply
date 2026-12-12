@@ -20,7 +20,7 @@
     "dotenv": "^8.1.0",
     "fuzzysearch": "^1.0.3",
     "js-yaml": "^3.13.1",
-    "mongoose": "^6.13.12",
+    "mongoose": "^9.13.4",
     "telegraf": "^3.32.0",
     "telegraf-i18n": "^6.6.0",
     "uuid": "^11.1.1"
