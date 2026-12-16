@@ -38,8 +38,10 @@ function languageKeyboard() {
   const result = []
   locales.forEach((locale, index) => {
     const localeCode = locale.split('.')[0]
-    const localeName = safeLoad(
-      readFileSync(`${__dirname}/../../locales/${locale}`, 'utf8')
+    const localeName = (
+      safeLoad(
+        readFileSync(`${__dirname}/../../locales/${locale}`, 'utf8')
+      ) as { name: string }
     ).name
     if (index % 2 == 0) {
       if (index === 0) {
